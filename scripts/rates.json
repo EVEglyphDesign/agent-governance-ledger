@@ -1,0 +1,5 @@
+{
+  "credit_per_token": 0.00001,
+  "credit_unit": "USD cents",
+  "notes": "Placeholder conversion. 1 credit = 1 US cent. tokens_in + tokens_out multiplied by credit_per_token = credits. Update this file to re-price all historical rows without re-tagging."
+}

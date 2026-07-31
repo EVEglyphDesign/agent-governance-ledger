@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eveglyphdesign.github.io/agent-governance-ledger/schema/v1.json",
+  "title": "Agent Governance Ledger Row",
+  "description": "One turn of AI-assisted work, tagged for compliance with an operator-declared governance contract.",
+  "type": "object",
+  "required": [
+    "date",
+    "platform",
+    "session_id",
+    "turn_id",
+    "tokens_in",
+    "tokens_out",
+    "credits",
+    "inside_contract",
+    "reason",
+    "prev_hash"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "date": { "type": "string", "format": "date-time" },
+    "platform": { "type": "string", "minLength": 1 },
+    "session_id": { "type": "string", "minLength": 1 },
+    "turn_id": { "type": "integer", "minimum": 1 },
+    "model": { "type": "string" },
+    "tokens_in": { "type": "integer", "minimum": 0 },
+    "tokens_out": { "type": "integer", "minimum": 0 },
+    "credits": { "type": "number", "minimum": 0 },
+    "inside_contract": { "type": "boolean" },
+    "defect_class": {
+      "type": "string",
+      "pattern": "^(|[RSILC](\\+[RSILC])*)$",
+      "description": "Blank when inside_contract is true; one or more of R, S, I, L, C joined by '+' when false."
+    },
+    "reason": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "session_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 of a redacted session stub. Rows with this field count at full weight in aggregation."
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^(0{64}|[a-f0-9]{64})$",
+      "description": "SHA-256 of the previous row's canonical payload. Genesis row uses sixty-four zeros."
+    },
+    "signature": {
+      "type": "string",
+      "description": "Sigstore keyless signature over the canonical row payload."
+    }
+  },
+  "additionalProperties": false
+}

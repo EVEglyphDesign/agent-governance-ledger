@@ -1,0 +1,7 @@
+{
+  "note": "Placeholder. Populate by running `pplx analytics computer usage get --time-range 30d --scope org` and copying credits_total into this file. Update on the same cadence as the Burn Ledger.",
+  "source": "pplx analytics computer usage",
+  "window_days": 30,
+  "credits_total": null,
+  "generated_at": null
+}

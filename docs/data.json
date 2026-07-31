@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-07-31T00:11:15Z",
+  "window_days": 30,
+  "row_count": 4,
+  "inside_credits": 0.402,
+  "outside_credits": 0.104,
+  "total_credits": 0.506,
+  "outside_share_of_egd": 0.2055,
+  "platform_total_credits": null,
+  "outside_share_of_platform": null,
+  "by_day": {
+    "2026-07-27": 0.506
+  },
+  "outside_by_day": {
+    "2026-07-27": 0.104
+  },
+  "defects_by_class": {
+    "R": 1,
+    "I": 1
+  },
+  "heaviest_outside_day_ratio_to_median": 1.0
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Agent Governance Ledger</title>
+<style>
+  :root {
+    --cream: #fdfaf4;
+    --cream-2: #f7f2e7;
+    --ink: #1a1a1a;
+    --line: #e7e1d3;
+    --mute: #6b665c;
+    --accent: #e87722;
+  }
+  html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; line-height: 1.55; }
+  main { max-width: 780px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+  h1, h2, h3 { font-family: Georgia, "Fraunces", serif; font-weight: 500; letter-spacing: -0.01em; }
+  h1 { font-size: 2rem; margin: 0 0 0.25rem; }
+  .lede { color: var(--mute); margin: 0 0 2.5rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin: 1.5rem 0 2.5rem; }
+  .card { background: var(--cream-2); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; }
+  .k { color: var(--mute); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .v { font-family: Georgia, "Fraunces", serif; font-size: 1.75rem; margin-top: 0.25rem; }
+  .accent { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--mute); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  code { background: var(--cream-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.85rem; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+  a:hover { border-bottom-color: var(--accent); }
+  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--mute); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Agent Governance Ledger</h1>
+  <p class="lede">A portable, verifiable compliance instrument for AI-assisted work.</p>
+
+  <h2>Latest rollup</h2>
+  <div class="row" id="cards">
+    <div class="card"><div class="k">Window</div><div class="v" id="v-window">—</div></div>
+    <div class="card"><div class="k">Rows</div><div class="v" id="v-rows">—</div></div>
+    <div class="card"><div class="k">Inside contract</div><div class="v" id="v-inside">—</div></div>
+    <div class="card"><div class="k">Outside contract</div><div class="v accent" id="v-outside">—</div></div>
+    <div class="card"><div class="k">Outside share of operator total</div><div class="v" id="v-share-op">—</div></div>
+    <div class="card"><div class="k">Outside share of platform total</div><div class="v" id="v-share-plat">—</div></div>
+  </div>
+
+  <h2>Defect classes in window</h2>
+  <table id="defects">
+    <thead><tr><th>Class</th><th>Count</th><th>Meaning</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>How to read this</h2>
+  <p>
+    The <span class="accent">outside-contract</span> figure is the estimated cost of
+    turns that violated the operator's declared governance contract. The share of the
+    platform total, when present, is the ratio of that cost to the operator's total
+    platform consumption in the same window. See the
+    <a href="https://github.com/EVEglyphDesign/agent-governance-ledger">repository</a>
+    for the schema, the log tool, the rollup, and the amendment process.
+  </p>
+
+  <footer>
+    <div>Data: <code>docs/data.json</code> · Schema: <code>schema/v1.json</code></div>
+    <div>© 2026 EVEglyphDesign · Released to the public domain (CC0) · Key ID <code>EgD-KEY-2026-07</code></div>
+  </footer>
+</main>
+<script>
+const CLASSES = {
+  R: "Retrieval waste",
+  S: "Unconfirmed spend",
+  I: "Interrupt over a free action",
+  L: "Link or format breach",
+  C: "Canon or contract breach"
+};
+function pct(x) { return x == null ? "—" : (x * 100).toFixed(1) + "%"; }
+fetch("data.json").then(r => r.json()).then(d => {
+  document.getElementById("v-window").textContent = d.window_days + "d";
+  document.getElementById("v-rows").textContent = d.row_count;
+  document.getElementById("v-inside").textContent = d.inside_credits.toFixed(3);
+  document.getElementById("v-outside").textContent = d.outside_credits.toFixed(3);
+  document.getElementById("v-share-op").textContent = pct(d.outside_share_of_egd);
+  document.getElementById("v-share-plat").textContent = pct(d.outside_share_of_platform);
+  const tbody = document.querySelector("#defects tbody");
+  const defects = d.defects_by_class || {};
+  const keys = Object.keys(CLASSES);
+  tbody.innerHTML = keys.map(k => `<tr><td><code>${k}</code></td><td>${defects[k] || 0}</td><td>${CLASSES[k]}</td></tr>`).join("");
+}).catch(() => {
+  document.getElementById("cards").insertAdjacentHTML("afterend",
+    "<p><em>No rollup published yet. Run <code>python scripts/rollup.py --window 30d</code>.</em></p>");
+});
+</script>
+</body>
+</html>
