@@ -34,6 +34,29 @@
 </style>
 </head>
 <body>
+<!-- EGD-CHECKIN-START v4 · fixed thumb-reachable check-in corner · Dany Theriault -->
+<style>
+  /* Reserve top-right corner on the page so existing chrome doesn't collide */
+  body{padding-top:68px !important}
+  /* Extra specificity via #egd-checkin to defeat any host-page nav rules */
+  #egd-checkin{position:fixed !important;top:10px !important;right:12px !important;left:auto !important;bottom:auto !important;width:auto !important;max-width:none !important;margin:0 !important;z-index:9999 !important;display:flex !important;flex-direction:row !important;flex:0 0 auto !important;align-items:center !important;justify-content:flex-start !important;gap:2px !important;padding:4px !important;background:rgba(253,250,244,.96) !important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #d9d2c1 !important;border-radius:999px !important;box-shadow:0 4px 16px rgba(26,26,26,.14) !important;font-family:Inter,system-ui,sans-serif !important}
+  #egd-checkin a{display:flex !important;flex:0 0 auto !important;align-items:center !important;justify-content:center !important;width:46px !important;height:46px !important;padding:0 !important;margin:0 !important;border-radius:50% !important;background:#fff !important;border:1px solid transparent !important;text-decoration:none !important;color:inherit !important;box-shadow:0 1px 3px rgba(26,26,26,.08) !important;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+  #egd-checkin a:hover,#egd-checkin a:focus-visible{border-color:#e87722 !important;transform:translateY(-1px);box-shadow:0 3px 8px rgba(232,119,34,.25) !important}
+  #egd-checkin a svg{width:24px !important;height:24px !important;display:block !important}
+  #egd-checkin a[data-net="linkedin"] svg{fill:#0a66c2 !important}
+  #egd-checkin a[data-net="x"] svg{fill:#000 !important}
+  #egd-checkin a[data-net="whatsapp"] svg{fill:#25d366 !important}
+  #egd-checkin .egd-sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:480px){body{padding-top:62px !important}#egd-checkin{top:8px !important;right:8px !important;padding:3px !important;gap:2px !important}#egd-checkin a{width:44px !important;height:44px !important}#egd-checkin a svg{width:22px !important;height:22px !important}}
+</style>
+<div id="egd-checkin" role="navigation" aria-label="Check in with Dany">
+  <a href="https://www.linkedin.com/in/danytheriault" target="_blank" rel="noopener" data-net="linkedin" title="Connect on LinkedIn"><span class="egd-sr">Connect on LinkedIn</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></a>
+  <a href="https://x.com/DDTheriault75" target="_blank" rel="noopener" data-net="x" title="Follow on X"><span class="egd-sr">Follow on X</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  <a href="https://wa.me/15062921452" target="_blank" rel="noopener" data-net="whatsapp" title="Message on WhatsApp"><span class="egd-sr">Message on WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.027 2c-5.51 0-9.987 4.478-9.987 9.988 0 1.76.46 3.482 1.334 5.001L2 22l5.121-1.343A9.94 9.94 0 0012.017 22h.005c5.51 0 9.987-4.478 9.987-9.988A9.928 9.928 0 0019.089 4.9 9.928 9.928 0 0012.032 2zm0 18.32h-.003a8.31 8.31 0 01-4.23-1.159l-.303-.18-3.14.823.838-3.06-.198-.313A8.245 8.245 0 013.78 12c0-4.54 3.696-8.236 8.24-8.236a8.19 8.19 0 015.826 2.412 8.19 8.19 0 012.412 5.83c0 4.54-3.697 8.235-8.24 8.235z"/></svg></a>
+</div>
+<!-- EGD-CHECKIN-END v4 -->
+
+
 <main>
   <h1>Agent Governance Ledger</h1>
   <p class="lede">A portable, verifiable compliance instrument for AI-assisted work.</p>
